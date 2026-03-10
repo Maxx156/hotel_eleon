@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Отель Eleon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== СТИЛИ ПОЛНОСТЬЮ АНАЛОГИЧНЫ rooms.html ========== */
+        /* Для краткости здесь приведены только уникальные стили для этой страницы */
+        /* В реальном проекте все общие стили выносятся в отдельный файл */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #c9a96b;
+            --secondary-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --white: #fff;
+            --text-color: #555;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        body { font-family: var(--font-sans); color: var(--text-color); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--secondary-color); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background-color: #b38f5a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ШАПКА (копия из rooms.html) */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+        }
+        .logo span { color: var(--secondary-color); }
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-menu a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a:hover { color: var(--primary-color); }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover::after { width: 100%; }
+        .nav-menu a.active { color: var(--primary-color); }
+        .nav-menu a.active::after { width: 100%; }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* АНИМАЦИЯ */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO */
+        .page-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        .page-hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            animation: fadeInDown 1s ease;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* УСЛУГИ */
+        .services-page {
+            padding: 5rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        /* Дополнительная секция "Почему выбирают нас" */
+        .features {
+            padding: 4rem 0;
+            background-color: var(--light-color);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .feature-item h4 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ФУТЕР (копия из rooms.html) */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            .burger { display: flex; }
+            .page-hero h1 { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+        }
+        @media (max-width: 576px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Eleon<span>Hotel</span></div>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Номера</a></li>
+                    <li><a href="services.html" class="active">Услуги</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <h1>Наши услуги</h1>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services-page">
+        <div class="container">
+            <h2 class="section-title fade-up">Всё для вашего комфорта</h2>
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <i class="fas fa-swimming-pool"></i>
+                    <h3>Бассейн</h3>
+                    <p>Открытый подогреваемый бассейн с зоной отдыха и шезлонгами. Работает круглый год.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Фитнес-центр</h3>
+                    <p>Современные тренажёры, кардиозона, персональные тренировки с инструктором.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Ресторан</h3>
+                    <p>Изысканная европейская и авторская кухня. Завтраки включены в проживание.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-spa"></i>
+                    <h3>Спа-центр</h3>
+                    <p>Разнообразные процедуры, массаж, сауна и хаммам для полного расслабления.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Бесплатный Wi-Fi</h3>
+                    <p>Высокоскоростной интернет на всей территории отеля, включая номера и общественные зоны.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-car"></i>
+                    <h3>Парковка</h3>
+                    <p>Охраняемая подземная парковка для гостей отеля. Предоставляется по предварительному запросу.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-child"></i>
+                    <h3>Детская комната</h3>
+                    <p>Игровая комната с аниматором для детей. Услуги няни по запросу.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+                <div class="service-card fade-up">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h3>Консьерж-сервис</h3>
+                    <p>Круглосуточная поддержка: заказ такси, билетов, экскурсий и других услуг.</p>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title fade-up">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-item fade-up">
+                    <h4>10+</h4>
+                    <p>лет безупречной работы</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <h4>5000+</h4>
+                    <p>довольных гостей</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <h4>24/7</h4>
+                    <p>поддержка гостей</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <h4>100%</h4>
+                    <p>качество услуг</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Отель Eleon</h3>
+                    <p>Ваш идеальный отдых в самом сердце столицы.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="rooms.html">Номера</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 10</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@eleonhotel.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Отель Eleon. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню и анимации (точно такие же, как в rooms.html)
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('nav-menu');
+
+        burger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                burger.classList.remove('active');
+            });
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
